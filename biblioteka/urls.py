@@ -8,6 +8,13 @@ urlpatterns = [
     path("books/", views.book_list, name="book_list"),
     path("authors/", views.author_list, name="author_list"),
     path("contact/", views.contact, name="contact"),
+    path( "books/add/",views.book_add,name="book_add",),
     path("books/<int:book_id>/",views.book_detail,name="book_detail",),
+    path("books/<int:book_id>/edit/",views.book_edit,name="book_edit",),
+    path("books/<int:book_id>/delete/",views.book_delete,name="book_delete",),
+    path("authors/add/",views.author_add,name="author_add",),
     path("authors/<int:author_id>/",views.author_detail,name="author_detail",),
+    path("authors/<int:author_id>/edit/",views.author_edit,name="author_edit",),
+    path("authors/<int:author_id>/delete/",views.author_delete,name="author_delete",),
+   
 ]
