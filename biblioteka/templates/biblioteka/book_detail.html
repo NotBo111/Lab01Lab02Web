@@ -59,26 +59,67 @@
 
         <p>
             <div class="form-actions">
+                {% if perms.biblioteka.add_book %}
+                    <a
+                        class="button-link"
+                        href="{% url 'book_add' %}"
+                    >
+                        Dodaj nową książkę
+                    </a>
+                {% endif %}
 
-                <a
-                    class="button-link"
-                    href="{% url 'book_edit' book.id %}"
-                >
-                    Edytuj
-                </a>
+                {% if perms.biblioteka.add_author %}
+                    <a
+                        class="button-link"
+                        href="{% url 'author_add' %}"
+                    >
+                        Dodaj nowego autora
+                    </a>
+                {% endif %}
 
+                {% if perms.biblioteka.edit_author %}
+                    <a
+                        class="button-link"
+                        href="{% url 'author_edit' book.author.id %}"
+                    >
+                        Edytuj autora
+                    </a>
+                {% endif %}
+
+                {% if user.is_staff %}
+                    <a
+                        class="button-link"
+                        href="{% url 'author_delete' book.author.id %}"
+                    >
+                        Usuń autora
+                    </a>
+                {% endif %}
+                    {% if perms.biblioteka.change_book %}
+
+                        <a
+                            class="button-link"
+                            href="{% url 'book_edit' book.id %}"
+                        >
+                            Edytuj
+                        </a>
+
+                    {% endif %}
+
+                    {% if perms.biblioteka.delete_book %}
+
+                        <a
+                            class="button-link danger-link"
+                            href="{% url 'book_delete' book.id %}"
+                        >
+                            Usuń
+                        </a>
+
+                    {% endif %}
                 <a
                     class="button-link"
                     href="{% url 'book_list' %}"
                 >
                     Powrót
-                </a>
-
-                <a
-                    class="button-link danger-link"
-                    href="{% url 'book_delete' book.id %}"
-                >
-                    Usuń
                 </a>
 
             </div>

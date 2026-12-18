@@ -1,5 +1,6 @@
 from django.urls import path
-
+from django.contrib.auth import views as auth_views
+from django.contrib.auth.decorators import login_required
 from . import views
 
 
@@ -16,5 +17,7 @@ urlpatterns = [
     path("authors/<int:author_id>/",views.author_detail,name="author_detail",),
     path("authors/<int:author_id>/edit/",views.author_edit,name="author_edit",),
     path("authors/<int:author_id>/delete/",views.author_delete,name="author_delete",),
-   
+    path("login/",auth_views.LoginView.as_view(template_name="registration/login.html",),name="login",),
+    path("logout/",auth_views.LogoutView.as_view(template_name="registration/logout.html",),name="logout",),
+    path("register/",views.register,name="register",),
 ]
